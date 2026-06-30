@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Event Feedback — Know Your Kidney Health</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F2FAFB;--wh:#FFFFFF;--tk:#1C8EA9;--td:#176F83;--ta:#0BBCD8;
+  --tlt:#E0F5FA;--tlm:#C5EBF5;--ink:#0D2B35;--sl:#4A7A8A;--mt:#8AAFBA;
+  --rl:#D0EAF0;--gn:#10B981;--glt:#D1FAE5;--rd:#EF4444;
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+.wrap{max-width:520px;margin:0 auto;padding:0 0 3rem}
+
+.hero{background:linear-gradient(135deg,var(--tk) 0%,#25A8C6 50%,var(--td) 100%);padding:2.2rem 1.5rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-70px;left:50%;transform:translateX(-50%);width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero-in{position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.9);font-size:10.5px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:5px 13px;border-radius:20px;margin-bottom:1rem}
+.hero h1{font-family:'DM Serif Display',serif;font-size:1.7rem;color:#fff;margin-bottom:.5rem;line-height:1.25}
+.hero p{font-size:13px;color:rgba(255,255,255,.85);line-height:1.6;max-width:380px;margin:0 auto}
+
+.content{padding:1.6rem 1.2rem}
+.prog-track{height:6px;background:var(--rl);border-radius:4px;overflow:hidden;margin-bottom:1.8rem}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--tk),var(--ta));border-radius:4px;width:14%;transition:width .5s cubic-bezier(.4,0,.2,1)}
+
+.q-card{background:var(--wh);border:1px solid var(--rl);border-radius:18px;padding:1.6rem;box-shadow:0 4px 18px rgba(28,142,169,.07);animation:sIn .4s ease;margin-bottom:1rem}
+@keyframes sIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.q-num{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--ta);margin-bottom:.6rem}
+.q-text{font-size:1.05rem;font-weight:700;color:var(--ink);line-height:1.4;margin-bottom:.4rem}
+.q-hint{font-size:12px;color:var(--mt);margin-bottom:1.3rem;line-height:1.5}
+
+/* STAR RATING */
+.star-row{display:flex;gap:8px;justify-content:center;margin-bottom:.5rem}
+.star{font-size:2.4rem;cursor:pointer;color:var(--rl);transition:all .15s;user-select:none}
+.star.active{color:#FBBF24;transform:scale(1.1)}
+.star-label{text-align:center;font-size:12px;color:var(--mt);font-weight:600;min-height:16px}
+
+/* NPS SCALE */
+.nps-row{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;margin-bottom:.8rem}
+.nps-btn{aspect-ratio:1;border:1.5px solid var(--rl);border-radius:8px;background:var(--bg);color:var(--sl);font-size:12px;font-weight:700;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center}
+.nps-btn:hover{border-color:var(--tlm);background:var(--tlt)}
+.nps-btn.active{background:var(--tk);border-color:var(--tk);color:#fff;transform:scale(1.08)}
+.nps-labels{display:flex;justify-content:space-between;font-size:10px;color:var(--mt);margin-top:4px}
+
+/* OPTIONS LIST */
+.opt-list{display:flex;flex-direction:column;gap:.65rem}
+.opt-btn{display:flex;align-items:center;gap:11px;padding:13px 15px;border:2px solid var(--rl);border-radius:13px;cursor:pointer;transition:all .2s;background:var(--bg);font-size:13.5px;color:var(--ink);font-weight:500;text-align:left}
+.opt-btn:hover{border-color:var(--tlm);background:var(--tlt);color:var(--tk)}
+.opt-btn.sel{border-color:var(--tk);background:var(--tlt);color:var(--tk)}
+.opt-dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--rl);flex-shrink:0;transition:all .2s}
+.opt-btn.sel .opt-dot{border-color:var(--tk);background:var(--tk);box-shadow:inset 0 0 0 3px var(--wh)}
+.opt-check{width:18px;height:18px;border-radius:5px;border:2px solid var(--rl);flex-shrink:0;transition:all .2s;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff}
+.opt-btn.sel .opt-check{border-color:var(--tk);background:var(--tk)}
+
+/* TEXTAREA */
+textarea{width:100%;min-height:110px;padding:14px;font-size:13.5px;font-family:'Inter',sans-serif;border:2px solid var(--rl);border-radius:13px;resize:vertical;background:var(--bg);color:var(--ink);line-height:1.6}
+textarea:focus{outline:none;border-color:var(--tk);background:var(--wh)}
+.optional-tag{font-size:10px;color:var(--mt);font-weight:600;text-transform:uppercase;letter-spacing:.5px;background:var(--tlt);padding:2px 8px;border-radius:10px;display:inline-block;margin-bottom:.6rem}
+
+/* NAV */
+.nav-row{display:flex;gap:.7rem}
+.btn-back{padding:13px 18px;background:var(--bg);color:var(--sl);border:1.5px solid var(--rl);border-radius:12px;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s}
+.btn-back:hover{border-color:var(--tk);color:var(--tk)}
+.btn-fwd{flex:1;padding:13px;background:linear-gradient(135deg,var(--tk),var(--td));color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;box-shadow:0 3px 12px rgba(28,142,169,.25)}
+.btn-fwd:hover{transform:translateY(-1px);box-shadow:0 5px 18px rgba(28,142,169,.35)}
+.btn-fwd:disabled{opacity:.4;cursor:not-allowed;transform:none}
+
+/* THANK YOU */
+.thanks{background:var(--wh);border:1px solid var(--rl);border-radius:20px;padding:2.5rem 2rem;text-align:center;box-shadow:0 4px 22px rgba(28,142,169,.08)}
+.thanks-icon{font-size:3.5rem;margin-bottom:1rem}
+.thanks h2{font-family:'DM Serif Display',serif;font-size:1.5rem;color:var(--ink);margin-bottom:.6rem}
+.thanks p{font-size:13.5px;color:var(--sl);line-height:1.7;max-width:380px;margin:0 auto 1.5rem}
+.thanks-logo{font-size:11px;color:var(--mt);margin-top:1.5rem}
+
+.step{display:none}.step.active{display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="hero-in">
+      <div class="hero-badge">🫁 Know Your Kidney Health</div>
+      <h1>Tell us about your evening</h1>
+      <p>Your feedback takes 2 minutes and helps us build better events for our community. Thank you for being here.</p>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="prog-track"><div class="prog-fill" id="prog"></div></div>
+    <div id="steps"></div>
+  </div>
+
+</div>
+
+<script>
+const STEPS = [
+  {
+    type: 'stars',
+    q: "How was your overall experience tonight?",
+    hint: "Tap a star to rate your evening",
+    key: 'overall_rating',
+    labels: ['Poor','Fair','Good','Great','Excellent']
+  },
+  {
+    type: 'stars',
+    q: "How would you rate the food and refreshments?",
+    hint: "Tap a star to rate tonight's food",
+    key: 'food_rating',
+    labels: ['Poor','Fair','Good','Great','Excellent']
+  },
+  {
+    type: 'nps',
+    q: "How satisfied are you with the event overall?",
+    hint: "0 = not satisfied at all, 10 = extremely satisfied",
+    key: 'satisfaction_score'
+  },
+  {
+    type: 'single',
+    q: "Did the event meet your expectations?",
+    hint: "Be honest — this helps us improve",
+    key: 'met_expectations',
+    opts: ["Yes, it exceeded my expectations", "Yes, it met my expectations", "It was okay, but I expected more", "No, it didn't meet my expectations"]
+  },
+  {
+    type: 'multi',
+    q: "What did you find most valuable tonight?",
+    hint: "Select all that apply",
+    key: 'most_valuable',
+    opts: ["Expert talks on kidney health", "Learning about APOL1", "Real patient stories", "Connecting with community", "Free screening / health check", "Food, drinks & networking", "Q&A with speakers"]
+  },
+  {
+    type: 'nps',
+    q: "How likely are you to recommend this event to a friend or family member?",
+    hint: "0 = not at all likely, 10 = extremely likely",
+    key: 'recommend_score'
+  },
+  {
+    type: 'text',
+    q: "Any suggestions for how we could improve future events?",
+    hint: "Optional — but we read every single response",
+    key: 'suggestions',
+    optional: true
+  }
+];
+
+let step = 0;
+const answers = {};
+
+function render() {
+  document.getElementById('prog').style.width = ((step) / STEPS.length * 100) + '%';
+  const s = STEPS[step];
+  let html = `<div class="q-card"><div class="q-num">Question ${step+1} of ${STEPS.length}</div><div class="q-text">${s.q}</div><div class="q-hint">${s.hint}</div>`;
+
+  if (s.type === 'stars') {
+    html += `<div class="star-row" id="starRow">`;
+    for (let i=1; i<=5; i++) {
+      const active = answers[s.key] >= i ? ' active' : '';
+      html += `<span class="star${active}" onclick="setStar(${i})">★</span>`;
+    }
+    html += `</div><div class="star-label" id="starLabel">${answers[s.key] ? s.labels[answers[s.key]-1] : ''}</div>`;
+  }
+
+  else if (s.type === 'nps') {
+    html += `<div class="nps-row">`;
+    for (let i=0; i<=10; i++) {
+      const active = answers[s.key] === i ? ' active' : '';
+      html += `<button class="nps-btn${active}" onclick="setNps('${s.key}',${i})">${i}</button>`;
+    }
+    html += `</div><div class="nps-labels"><span>Not at all</span><span>Extremely</span></div>`;
+  }
+
+  else if (s.type === 'single') {
+    html += `<div class="opt-list">`;
+    s.opts.forEach((opt, i) => {
+      const sel = answers[s.key] === i ? ' sel' : '';
+      html += `<div class="opt-btn${sel}" onclick="setSingle('${s.key}',${i})"><div class="opt-dot"></div><span>${opt}</span></div>`;
+    });
+    html += `</div>`;
+  }
+
+  else if (s.type === 'multi') {
+    if (!answers[s.key]) answers[s.key] = [];
+    html += `<div class="opt-list">`;
+    s.opts.forEach((opt, i) => {
+      const sel = answers[s.key].includes(i) ? ' sel' : '';
+      html += `<div class="opt-btn${sel}" onclick="toggleMulti('${s.key}',${i})"><div class="opt-check">${answers[s.key].includes(i) ? '✓' : ''}</div><span>${opt}</span></div>`;
+    });
+    html += `</div>`;
+  }
+
+  else if (s.type === 'text') {
+    if (s.optional) html += `<span class="optional-tag">Optional</span>`;
+    html += `<textarea id="textInput" placeholder="Type your thoughts here...">${answers[s.key] || ''}</textarea>`;
+  }
+
+  html += `</div>`;
+
+  const backBtn = step > 0 ? `<button class="btn-back" onclick="prevStep()">← Back</button>` : '';
+  const isLast = step === STEPS.length - 1;
+  const canProceed = checkCanProceed(s);
+  html += `<div class="nav-row">${backBtn}<button class="btn-fwd" id="fwdBtn" onclick="nextStep()" ${canProceed ? '' : 'disabled'}>${isLast ? 'Submit feedback →' : 'Continue →'}</button></div>`;
+
+  document.getElementById('steps').innerHTML = html;
+}
+
+function checkCanProceed(s) {
+  if (s.optional) return true;
+  if (s.type === 'stars') return !!answers[s.key];
+  if (s.type === 'nps') return answers[s.key] !== undefined;
+  if (s.type === 'single') return answers[s.key] !== undefined;
+  if (s.type === 'multi') return (answers[s.key] || []).length > 0;
+  if (s.type === 'text') return true;
+  return true;
+}
+
+function setStar(n) {
+  answers[STEPS[step].key] = n;
+  render();
+}
+function setNps(key, n) {
+  answers[key] = n;
+  render();
+}
+function setSingle(key, i) {
+  answers[key] = i;
+  render();
+}
+function toggleMulti(key, i) {
+  const arr = answers[key] || [];
+  const idx = arr.indexOf(i);
+  if (idx === -1) arr.push(i); else arr.splice(idx, 1);
+  answers[key] = arr;
+  render();
+}
+
+function nextStep() {
+  // save textarea value if present
+  const ta = document.getElementById('textInput');
+  if (ta) answers[STEPS[step].key] = ta.value;
+
+  if (step < STEPS.length - 1) {
+    step++;
+    render();
+  } else {
+    submitFeedback();
+  }
+}
+function prevStep() {
+  const ta = document.getElementById('textInput');
+  if (ta) answers[STEPS[step].key] = ta.value;
+  step--;
+  render();
+}
+
+// ⚠️ IMPORTANT: Replace YOUR_FORM_ID below with your real Formspree form ID
+// Get one free at formspree.io — takes 2 minutes, see instructions in chat
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/mzdlaqyr";
+
+async function submitFeedback() {
+  document.getElementById('prog').style.width = '100%';
+  document.getElementById('steps').innerHTML = `<div class="q-card" style="text-align:center;padding:3rem 1.5rem"><div style="font-size:2rem;margin-bottom:1rem">⏳</div>Submitting your feedback...</div>`;
+
+  const payload = {
+    overall_rating: answers.overall_rating,
+    food_rating: answers.food_rating,
+    satisfaction_score: answers.satisfaction_score,
+    met_expectations: STEPS[3].opts[answers.met_expectations],
+    most_valuable: (answers.most_valuable || []).map(i => STEPS[4].opts[i]),
+    recommend_score: answers.recommend_score,
+    suggestions: answers.suggestions || '',
+    submitted_at: new Date().toISOString(),
+    event: "Know Your Kidney Health - 2 July 2026"
+  };
+
+  let submitOk = false;
+
+  if (FORMSPREE_ENDPOINT.includes("YOUR_FORM_ID")) {
+    // Endpoint not configured yet — save locally as a fallback so nothing is lost
+    console.warn("Formspree not configured yet. Response saved to browser only:", payload);
+    saveLocalBackup(payload);
+  } else {
+    try {
+      const res = await fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        headers: {"Content-Type": "application/json", "Accept": "application/json"},
+        body: JSON.stringify(payload)
+      });
+      submitOk = res.ok;
+      if (!submitOk) saveLocalBackup(payload);
+    } catch(e) {
+      console.log("Submission error — saved locally instead:", e);
+      saveLocalBackup(payload);
+    }
+  }
+
+  showThanks();
+}
+
+function saveLocalBackup(payload) {
+  try {
+    const existing = JSON.parse(localStorage.getItem('kidney_event_feedback') || '[]');
+    existing.push(payload);
+    localStorage.setItem('kidney_event_feedback', JSON.stringify(existing));
+  } catch(e) {}
+}
+
+function showThanks() {
+  document.getElementById('steps').innerHTML = `
+    <div class="thanks">
+      <div class="thanks-icon">💙</div>
+      <h2>Thank you for sharing!</h2>
+      <p>Your feedback genuinely helps us build better events for our community. We hope to see you again soon.</p>
+      <p style="font-size:12px;color:var(--mt)">If you'd like updates on future Distinct Health events, follow us or speak to a member of the team tonight.</p>
+      <div class="thanks-logo">Distinct Health · Know Your Kidney Health · 2 July 2026</div>
+    </div>`;
+}
+
+render();
+</script>
+</body>
+</html>
